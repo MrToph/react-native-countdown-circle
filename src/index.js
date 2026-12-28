@@ -153,6 +153,8 @@ export default class PercentageCircle extends React.PureComponent {
 
   restartAnimation = () => {
     this.state.circleProgress.stopAnimation()
+    if (this.props.seconds <= 0) return
+
     Animated.timing(this.state.circleProgress, {
       toValue: 100,
       duration: 1000,
